@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.LoginPage"
+             NavigationPage.HasNavigationBar="False" 
+             Title="Giriş">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F8BBD0" Offset="0.1"/>
+            <GradientStop Color="#FCE4EC" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <Border StrokeShape="RoundRectangle 30"
+                StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource CardBgColorDark}}"
+                Padding="30"
+                Margin="20"
+                VerticalOptions="Center">
+
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.2"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="20">
+
+                <Label Text="🌸" FontSize="60" HorizontalOptions="Center"/>
+
+                <Label Text="Hoş Geldiniz"
+                       TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Devam etmek için giriş yapın"
+                       TextColor="Gray"
+                       FontSize="16"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10"/>
+
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Entry x:Name="emailEntry"
+                           Style="{StaticResource ModernEntryStyle}"
+                           Placeholder="E-posta Adresiniz"
+                           Keyboard="Email" 
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                </Border>
+
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Entry x:Name="passwordEntry"
+                           Style="{StaticResource ModernEntryStyle}"
+                           Placeholder="Şifre"
+                           IsPassword="True" 
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                </Border>
+
+                <Button Text="Giriş Yap"
+                        Style="{StaticResource PinkButtonStyle}"
+                        Clicked="LoginClicked"
+                        Margin="0,10,0,0"/>
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,10,0,0">
+                    <Label Text="Hesabın yok mu?"
+                           TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark=White}"/>
+                    <Label Text="Hemen Kaydol" 
+                           TextColor="{StaticResource PrimaryPink}" 
+                           FontAttributes="Bold"
+                           TextDecorations="Underline">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="GoToRegisterClicked"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

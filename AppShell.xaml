@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FinalProje.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FinalProje.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryPink}, Dark={StaticResource PageBgColorDark}}"
+    Shell.TitleColor="White"
+    Shell.UnselectedColor="{AppThemeBinding Light=Gray, Dark=White}"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource PrimaryPink}, Dark={StaticResource PageBgColorDark}}"
+    Shell.TabBarTitleColor="White"
+    Shell.TabBarUnselectedColor="#E0E0E0"
+    Shell.FlyoutBackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource PageBgColorDark}}">
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="20">
+                <Label Text="{Binding Title}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <FlyoutItem Title="Giriş 🏠">
+        <ShellContent ContentTemplate="{DataTemplate local:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kurlar 💰">
+        <ShellContent ContentTemplate="{DataTemplate local:CurrencyPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Haberler 📰">
+        <ShellContent ContentTemplate="{DataTemplate local:NewsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Hava Durumu ☁️">
+        <ShellContent ContentTemplate="{DataTemplate local:WeatherPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Yapılacaklar ✅">
+        <ShellContent ContentTemplate="{DataTemplate local:TodoPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ayarlar ⚙️">
+        <ShellContent ContentTemplate="{DataTemplate local:SettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

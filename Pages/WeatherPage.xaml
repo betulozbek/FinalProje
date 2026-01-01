@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.WeatherPage"
+             Title="Hava Durumu"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageBgColor}, Dark={StaticResource PageBgColorDark}}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Border Grid.Row="0" Margin="15" Stroke="{StaticResource PrimaryPink}" StrokeThickness="1" StrokeShape="RoundRectangle 25"
+                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource CardBgColorDark}}" Padding="5">
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Entry x:Name="cityEntry" Grid.Column="0" Placeholder="Şehir adı (Örn: IZMIR)" 
+                       TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}" Margin="10,0"/>
+
+                <Button Grid.Column="1"
+                        Text="EKLE"
+                        BackgroundColor="{StaticResource PrimaryPink}"
+                        TextColor="White"
+                        CornerRadius="20"
+                        HeightRequest="40"
+                        WidthRequest="70"
+                        Margin="5"
+                        Clicked="OnAddCityClicked"/>
+            </Grid>
+        </Border>
+
+        <CollectionView x:Name="citiesList" Grid.Row="1" SelectionMode="None" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,0,0,15">
+                        <Border StrokeShape="RoundRectangle 20" Stroke="{StaticResource PrimaryPink}" StrokeThickness="2" BackgroundColor="Black" Padding="0">
+                            <Grid RowDefinitions="Auto, Auto">
+                                <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Padding="15,10" BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource CardBgColorDark}}">
+                                    <Label Grid.Column="0" Text="{Binding Name}" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Button Grid.Column="1" Text="Sil 🗑️" TextColor="Red" BackgroundColor="Transparent" Clicked="OnDeleteClicked" CommandParameter="{Binding .}"/>
+                                </Grid>
+
+                                <Image Grid.Row="1" Source="{Binding ImageUrl}" Aspect="AspectFit" HeightRequest="150" BackgroundColor="Black"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

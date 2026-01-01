@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.HomePage"
+             Title="Ana Sayfa"
+             BackgroundColor="{AppThemeBinding Light={StaticResource SoftPink}, Dark={StaticResource PageBgColorDark}}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+            <Border Stroke="{StaticResource PrimaryPink}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 40"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource CardBgColorDark}}"
+                    Padding="20">
+
+                <Border.Shadow>
+                    <Shadow Brush="#FF80AB"
+                            Offset="10,10"
+                            Radius="20"
+                            Opacity="0.3" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Border Stroke="{StaticResource PrimaryPink}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 60"
+                            HeightRequest="120"
+                            WidthRequest="120"
+                            HorizontalOptions="Center"
+                            Margin="0,0,0,10">
+
+                        <Image Source="foto.jpg" 
+                               Aspect="AspectFill"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               HeightRequest="120"
+                               WidthRequest="120"/>
+                    </Border>
+                    <Label Text="GÖRSEL PROGRAMLAMA ÖDEV-3"
+                           TextColor="{StaticResource PrimaryPink}"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <BoxView HeightRequest="1" Color="#F8BBD0" WidthRequest="200"/>
+
+                    <Label Text="Betül Özbek" 
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="23110310010" 
+                           FontSize="18"
+                           TextColor="#AD1457"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Bartın Üniversitesi&#10;Bilgisayar Mühendisliği" 
+                           HorizontalTextAlignment="Center"
+                           TextColor="Gray"
+                           FontSize="14"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

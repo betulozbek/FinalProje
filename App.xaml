@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FinalProje"
+             x:Class="FinalProje.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PrimaryPink">#EC407A</Color>
+
+            <Color x:Key="DarkPink">#880E4F</Color>
+            <Color x:Key="SoftPink">#FCE4EC</Color>
+            <Color x:Key="White">#FFFFFF</Color>
+
+            <Color x:Key="PageBgColor">#FCE4EC</Color>
+            <Color x:Key="PageBgColorDark">#121212</Color>
+
+            <Color x:Key="CardBgColor">#FFFFFF</Color>
+            <Color x:Key="CardBgColorDark">#1E1E1E</Color>
+
+            <Color x:Key="TextColor">#880E4F</Color>
+            <Color x:Key="TextColorDark">#FFFFFF</Color>
+
+            <Style x:Key="PinkButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryPink}"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="CornerRadius" Value="25"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="HeightRequest" Value="50"/>
+                <Setter Property="Shadow">
+                    <Shadow Brush="Black" Offset="2,2" Opacity="0.2" Radius="5"/>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ModernEntryStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}"/>
+                <Setter Property="PlaceholderColor" Value="#F48FB1"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+            </Style>
+
+            <Style x:Key="EntryBorderStyle" TargetType="Border">
+                <Setter Property="Stroke" Value="{StaticResource PrimaryPink}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 25"/>
+                <Setter Property="Padding" Value="15,0"/>
+                <Setter Property="HeightRequest" Value="50"/>
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardBgColor}, Dark={StaticResource CardBgColorDark}}"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

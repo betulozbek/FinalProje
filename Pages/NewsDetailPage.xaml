@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.NewsDetailPage"
+             Title="Haber Detayı"
+             BackgroundColor="{AppThemeBinding Light={StaticResource SoftPink}, Dark={StaticResource PageBgColorDark}}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="0,0,0,20">
+
+            <Image x:Name="newsImage"
+                   Aspect="AspectFill"
+                   HeightRequest="250"
+                   BackgroundColor="LightGray"/>
+
+            <VerticalStackLayout Padding="20" Spacing="10">
+                <Label x:Name="newsTitle"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+                <Label x:Name="newsDate"
+                       FontSize="14"
+                       TextColor="Gray"/>
+
+                <BoxView HeightRequest="1" Color="{StaticResource SoftPink}" />
+
+                <Label x:Name="newsDescription"
+                       FontSize="16"
+                       TextColor="{AppThemeBinding Light=#333, Dark=#CCC}"
+                       LineBreakMode="WordWrap"/>
+
+                <Button Text="Haberi Paylaş"
+                        Clicked="OnShareClicked"
+                        BackgroundColor="{StaticResource PrimaryPink}"
+                        CornerRadius="20"
+                        Margin="0,20,0,0"/>
+
+                <Button Text="Tarayıcıda Oku"
+                        Clicked="OnBrowserClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource PrimaryPink}"
+                        BorderColor="{StaticResource PrimaryPink}"
+                        BorderWidth="1"
+                        CornerRadius="20"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

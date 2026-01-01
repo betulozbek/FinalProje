@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.CurrencyPage"
+             Title="Kurlar"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageBgColor}, Dark={StaticResource PageBgColorDark}}">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Padding="20">
+            <Label Grid.Column="0" 
+                   Text="Piyasalar 💸" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}"
+                   VerticalOptions="Center"/>
+
+            <Button Grid.Column="1"
+                    Text="Yenile 🔄"
+                    FontSize="12"
+                    HeightRequest="40"
+                    BackgroundColor="{StaticResource PrimaryPink}"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnRefreshClicked"/>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="2*, 1.5*, 1.5*, 1*, 0.5*" Padding="15,5" BackgroundColor="{AppThemeBinding Light=#EEEEEE, Dark=#333}">
+            <Label Grid.Column="0" Text="Tür" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            <Label Grid.Column="1" Text="Alış" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            <Label Grid.Column="2" Text="Satış" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            <Label Grid.Column="3" Text="Fark" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            <Label Grid.Column="4" Text="Yön" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+        </Grid>
+
+        <ActivityIndicator x:Name="loadingIndicator" Grid.Row="2" IsRunning="True" Color="{StaticResource PrimaryPink}" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+        <CollectionView x:Name="currencyList" Grid.Row="2" SelectionMode="None" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,5">
+                        <Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource CardBgColorDark}}"
+                                Padding="10"
+                                HeightRequest="50">
+
+                            <Grid ColumnDefinitions="2*, 1.5*, 1.5*, 1*, 0.5*">
+                                <Label Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" VerticalOptions="Center" 
+                                       TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}" FontSize="14"/>
+
+                                <Label Grid.Column="1" Text="{Binding Buying}" VerticalOptions="Center" HorizontalOptions="Center" 
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="13"/>
+
+                                <Label Grid.Column="2" Text="{Binding Selling}" VerticalOptions="Center" HorizontalOptions="Center" 
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="13"/>
+
+                                <Label Grid.Column="3" Text="{Binding Change}" VerticalOptions="Center" HorizontalOptions="Center" 
+                                       TextColor="{StaticResource PrimaryPink}" FontAttributes="Bold" FontSize="12"/>
+
+                                <Label Grid.Column="4" Text="{Binding Direction}" VerticalOptions="Center" HorizontalOptions="Center" 
+                                       TextColor="Green" FontAttributes="Bold"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.TodoPage"
+             Title="Yapılacaklar"
+             BackgroundColor="{AppThemeBinding Light={StaticResource SoftPink}, Dark={StaticResource PageBgColorDark}}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <CollectionView x:Name="todoList" Grid.Row="0" Margin="10" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,0,0,10">
+                        <Border StrokeShape="RoundRectangle 15"
+                                Stroke="{StaticResource PrimaryPink}"
+                                StrokeThickness="1"
+                                BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource CardBgColorDark}}"
+                                Padding="10">
+
+                            <Grid ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="10">
+
+                                <CheckBox Grid.Column="0" 
+                                          IsChecked="{Binding IsDone}"
+                                          CheckedChanged="OnCheckBoxChanged"
+                                          Color="{StaticResource PrimaryPink}"/>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" 
+                                           FontAttributes="Bold" 
+                                           TextColor="{AppThemeBinding Light={StaticResource TextColor}, Dark={StaticResource TextColorDark}}"/>
+
+                                    <Label Text="{Binding Detail}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation"/>
+                                    <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="10" TextColor="{StaticResource DarkPink}"/>
+                                </VerticalStackLayout>
+
+                                <ImageButton Grid.Column="2"
+                                             Source="edit_icon.png"
+                                             HeightRequest="40"
+                                             WidthRequest="40"
+                                             Aspect="AspectFit"
+                                             Clicked="OnEditClicked"
+                                             CommandParameter="{Binding .}"
+                                             VerticalOptions="Center"/>
+
+                                <ImageButton Grid.Column="3"
+                                             Source="delete_icon.png"
+                                             HeightRequest="40"
+                                             WidthRequest="40"
+                                             Aspect="AspectFit"
+                                             Clicked="OnDeleteClicked"
+                                             CommandParameter="{Binding .}"
+                                             VerticalOptions="Center"/>
+
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1"
+                Text="+"
+                FontSize="30"
+                CornerRadius="30"
+                HeightRequest="60"
+                WidthRequest="60"
+                HorizontalOptions="End"
+                Margin="20"
+                BackgroundColor="{StaticResource PrimaryPink}"
+                Clicked="OnAddClicked"/>
+
+        <ActivityIndicator x:Name="loading" IsRunning="False" IsVisible="False" HorizontalOptions="Center" VerticalOptions="Center" Grid.Row="0"/>
+    </Grid>
+</ContentPage>

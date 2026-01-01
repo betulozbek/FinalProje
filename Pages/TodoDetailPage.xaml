@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinalProje.Pages.TodoDetailPage"
+             Title="Görev Detayı"
+             BackgroundColor="{AppThemeBinding Light={StaticResource SoftPink}, Dark={StaticResource PageBgColorDark}}">
+
+    <VerticalStackLayout Spacing="15" Padding="20">
+
+        <Label Text="Görev Bilgileri" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource DarkPink}"/>
+
+        <Border Style="{StaticResource EntryBorderStyle}">
+            <Entry x:Name="titleEntry" Placeholder="Görev Başlığı" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+        </Border>
+
+        <Border Style="{StaticResource EntryBorderStyle}" HeightRequest="100">
+            <Editor x:Name="detailEntry" Placeholder="Detaylı açıklama..." TextColor="{AppThemeBinding Light=Black, Dark=White}" AutoSize="TextChanges"/>
+        </Border>
+
+        <Label Text="Tarih:" TextColor="{StaticResource DarkPink}"/>
+        <DatePicker x:Name="datePicker" MinimumDate="01/01/2023" TextColor="{AppThemeBinding Light=Black, Dark=White}" BackgroundColor="Transparent"/>
+
+        <Label Text="Saat:" TextColor="{StaticResource DarkPink}"/>
+        <TimePicker x:Name="timePicker" TextColor="{AppThemeBinding Light=Black, Dark=White}" BackgroundColor="Transparent"/>
+
+        <Button Text="KAYDET"
+                Style="{StaticResource PinkButtonStyle}"
+                Clicked="OnSaveClicked"
+                Margin="0,20,0,0"/>
+
+    </VerticalStackLayout>
+</ContentPage>
